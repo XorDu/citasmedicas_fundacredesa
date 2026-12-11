@@ -1,66 +1,86 @@
-# Sistema de Gestión de Citas e Historias Médicas - Fundacredesa
+# Sistema de Gestión de Citas Médicas e Historias Clínicas — FUNDACREDESA
 
-Este es un sistema web completo desarrollado en **Python (Flask)**, diseñado específicamente para la fundación Fundacredesa. Permite gestionar pacientes, agendar citas globales por especialidad, crear historias clínicas detalladas y exportarlas a PDF.
-
-## 🚀 Características Principales
-
-1. **Gestión de Pacientes:** 
-   - Creación de fichas de pacientes.
-   - Soporte para pacientes menores de edad asociados a un representante legal.
-   - Buscador en tiempo real por número de cédula, nombres o apellidos.
-
-2. **Historias Médicas Electrónicas:**
-   - Formularios clínicos exhaustivos (Anamnesis, Hábitos, Examen Físico por sistemas).
-   - **Exportación a PDF** lista para imprimir y firmar.
-
-3. **Agenda Global:**
-   - Calendario interactivo.
-   - Separación visual por colores según la especialidad médica.
-
-4. **Sistema de Roles y Seguridad:**
-   - **Superadmin:** Acceso total, gestión de usuarios, edición de permisos y reseteo de contraseñas de médicos en tiempo real.
-   - **Médico / Especialidad:** Acceso restringido a sus propias citas e historias.
+Aplicación web full-stack desarrollada en **Python (Flask)** para la administración integral de pacientes, agenda médica por especialidad, historias clínicas electrónicas y exportación automatizada a PDF.
 
 ---
 
-## 🛠️ Tecnologías Utilizadas
-- **Backend:** Python 3, Flask, SQLAlchemy (SQLite).
-- **Frontend:** HTML5, CSS3 (Glassmorphism), Vanilla JavaScript, Bootstrap 5.
-- **Reportes:** ReportLab (Generación de PDFs).
+## ¿Qué hace este sistema?
+
+Digitaliza la atención ambulatoria y el registro clínico de la fundación en un solo entorno web con control de acceso por roles:
+
+1. **Gestión de Pacientes**  
+   Registro de fichas clínicas con búsqueda en tiempo real por cédula, nombre o apellido, incluyendo soporte para pacientes menores de edad vinculados a un representante legal.
+2. **Agenda Global por Especialidad**  
+   Calendario centralizado con código de colores por especialidad médica para programar, reprogramar y hacer seguimiento a las consultas.
+3. **Historias Clínicas Electrónicas y Exportación a PDF**  
+   Formularios clínicos estructurados (anamnesis, antecedentes, hábitos y examen físico por sistemas) con generación instantánea de reportes PDF listos para impresión y firma mediante ReportLab.
+4. **Control de Acceso y Roles (RBAC)**  
+   - **Superadmin**: Gestión completa de usuarios, especialidades, permisos granulares y restablecimiento de contraseñas.
+   - **Médico / Especialista**: Acceso restringido únicamente a su agenda y a las historias clínicas de sus pacientes.
 
 ---
 
-## ⚙️ Cómo ejecutar el proyecto en cualquier PC (Windows)
+## Stack Tecnológico
 
-Dado que este proyecto está construido en Python, **no es necesario usar XAMPP** (que está orientado a PHP/MySQL). Ejecutar esto es mucho más fácil gracias al archivo `start.bat` incluido.
-
-### Requisito previo:
-Asegúrate de tener instalado **Python** en la computadora. (Puedes descargarlo de [python.org](https://www.python.org/downloads/)). Al instalarlo, asegúrate de marcar la casilla **"Add Python to PATH"**.
-
-### Pasos para iniciar:
-
-1. **Inicializar la Base de Datos:**
-   Haz doble clic en el archivo `init_db.py` (o córrelo en consola con `python init_db.py`). 
-   *Esto creará la base de datos `fundacredesa.db` y generará las especialidades, el usuario administrador y los médicos por defecto.*
-
-2. **Arrancar el Servidor:**
-   Simplemente haz doble clic en el archivo **`start.bat`**.
-   *Este archivo instalará automáticamente las librerías necesarias (si no están instaladas) y arrancará el servidor web.*
-
-3. **Acceder al Sistema:**
-   Abre tu navegador web (Chrome, Edge, Firefox) y entra a la siguiente dirección:
-   👉 **http://localhost:5000**
-
-### 🔑 Credenciales por defecto:
-- **SuperAdministrador:** 
-  - Usuario: `admin`
-  - Contraseña: `admin123`
+| Capa | Tecnologías |
+| :--- | :--- |
+| **Backend** | Python 3, Flask, SQLAlchemy, Werkzeug Security |
+| **Base de Datos** | SQLite (configurable vía `DATABASE_URL` para PostgreSQL/MySQL) |
+| **Frontend** | Jinja2, HTML5, CSS3, Bootstrap 5, Vanilla JavaScript |
+| **Reportes** | ReportLab (generación dinámica de historias clínicas en PDF) |
 
 ---
 
-## 🎨 Personalización del Logo
-Para cambiar el logo que aparece en el menú lateral izquierdo:
-1. Toma tu imagen del logo.
-2. Nómbrala exactamente **`logo.png`**.
-3. Reemplaza el archivo existente en la carpeta `frontend/static/img/logo.png`.
-4. Refresca la página en tu navegador (`Ctrl + F5`).
+## Estructura del Proyecto
+
+```text
+.
+├── backend/
+│   ├── app.py                  # Factory de aplicación Flask y registro de blueprints
+│   ├── config.py               # Configuración por entorno (Development / Production)
+│   ├── database.py             # Inicialización de SQLAlchemy
+│   ├── middleware/             # Decoradores de autenticación y validación de permisos
+│   ├── models/                 # Modelos ORM (User, Patient, Appointment, MedicalHistory, Specialty, Permission)
+│   ├── routes/                 # Blueprints (auth, dashboard, patients, appointments, calendar, historias, admin)
+│   └── utils/pdf_generator.py  # Motor de generación de historias clínicas en PDF
+├── frontend/
+│   ├── static/                 # CSS, JS e imágenes
+│   └── templates/              # Vistas Jinja2 por módulo
+├── init_db.py                  # Creación de tablas y carga inicial
+├── seed.py                     # Datos iniciales de demostración
+├── run.py                      # Punto de entrada del servidor
+└── requirements.txt            # Dependencias Python
+```
+
+---
+
+## Instalación y Ejecución Local
+
+### Linux / macOS
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+
+python init_db.py
+python run.py
+```
+
+### Windows
+```bat
+python init_db.py
+start.bat
+```
+
+Abrir en el navegador: `http://127.0.0.1:5000`
+
+### Variables de Entorno (Producción)
+
+| Variable | Descripción |
+| :--- | :--- |
+| `SECRET_KEY` | Clave secreta de sesión Flask (obligatoria en producción) |
+| `DATABASE_URL` | URI de conexión SQLAlchemy (por defecto SQLite local) |
+
+### Credenciales de Demostración (Seed)
+- **Administrador**: `admin` / `admin123`
+- **Médico de prueba**: generado en `seed.py` con clave inicial `user123` (cambiar en primer inicio).
