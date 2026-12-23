@@ -1,5 +1,7 @@
 # Sistema de Gestión de Citas Médicas e Historias Clínicas — FUNDACREDESA
 
+[![CI](https://github.com/XorDu/citasmedicas_fundacredesa/actions/workflows/ci.yml/badge.svg)](https://github.com/XorDu/citasmedicas_fundacredesa/actions/workflows/ci.yml)
+
 Aplicación web full-stack desarrollada en **Python (Flask)** para la administración integral de pacientes, agenda médica por especialidad, historias clínicas electrónicas y exportación automatizada a PDF.
 
 ---
@@ -84,3 +86,27 @@ Abrir en el navegador: `http://127.0.0.1:5000`
 ### Credenciales de Demostración (Seed)
 - **Administrador**: `admin` / `admin123`
 - **Médico de prueba**: generado en `seed.py` con clave inicial `user123` (cambiar en primer inicio).
+
+---
+
+## Pruebas Automatizadas
+
+La suite en `tests/` utiliza `pytest` sobre una base de datos SQLite temporal y aislada para validar autenticación, RBAC por especialidad, agenda de citas, historias clínicas y generación de PDF con ReportLab:
+
+```bash
+pip install -r requirements.txt pytest
+python -m compileall -q backend run.py
+pytest -v
+```
+
+---
+
+## Despliegue con Docker y Nginx
+
+El repositorio incluye `Dockerfile`, `docker-compose.yml` y `deploy/nginx.conf` para ejecutar la aplicación detrás de Gunicorn y Nginx:
+
+```bash
+SECRET_KEY="clave-segura-produccion" docker compose up -d --build
+```
+
+Nginx escucha en el puerto `80`, sirve archivos estáticos directamente desde `/static/` y reenvía el tráfico dinámico al servicio Flask/Gunicorn.
