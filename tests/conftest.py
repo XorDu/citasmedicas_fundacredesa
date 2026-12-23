@@ -22,8 +22,8 @@ def app():
         db.drop_all()
         db.create_all()
 
-        cardio = Specialty(name="Cardiologia", color_hex="#e74c3c")
-        pediatria = Specialty(name="Pediatria", color_hex="#3498db")
+        cardio = Specialty(name="Cardiologia", color="#e74c3c")
+        pediatria = Specialty(name="Pediatria", color="#3498db")
         db.session.add_all([cardio, pediatria])
         db.session.flush()
 
