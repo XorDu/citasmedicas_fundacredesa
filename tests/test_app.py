@@ -31,7 +31,7 @@ def test_login_valid_invalid_and_inactive_users(client):
 
     ok = login(client, "admin_test", "AdminPass123!")
     assert ok.status_code == 200
-    assert b"Panel" in ok.data or b"Dashboard" in ok.data or b"FUNDACREDESA" in ok.data
+    assert b"Fundacredesa" in ok.data
 
 
 def test_rbac_admin_routes_restricted_to_superadmin(client):
